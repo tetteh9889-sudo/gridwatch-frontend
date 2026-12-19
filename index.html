@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridWatch GH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>GridWatch GH</h1>
+        <p class="subtitle">Community power outage log and backup planner</p>
+      </div>
+      <nav id="navBar" class="nav-buttons hidden">
+        <button type="button" id="navFeedBtn" class="btn btn-outline">Feed</button>
+        <button type="button" id="navTipsBtn" class="btn btn-outline">Tips</button>
+        <button type="button" id="navProfileBtn" class="btn btn-outline">Profile</button>
+        <button type="button" id="navAdminBtn" class="btn btn-outline hidden">Admin</button>
+        <button type="button" id="logoutBtn" class="btn btn-secondary">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusMessage" class="alert hidden" role="alert"></div>
+
+    <!-- VIEW 1: Login / Register -->
+    <section id="authView" class="card narrow">
+      <div class="card-header">
+        <h2 id="authTitle">Login</h2>
+        <button type="button" id="switchAuthBtn" class="btn btn-outline">Need an account? Register</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <input type="text" id="registerName" required />
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email Address</label>
+          <input type="email" id="registerEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password (6+ characters)</label>
+          <input type="password" id="registerPassword" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+    </section>
+
+    <!-- VIEW 2: Feed -->
+    <section id="feedView" class="main-grid hidden">
+      <div class="card">
+        <div class="card-header"><h2>Post a Power Status</h2></div>
+        <form id="reportForm">
+          <div class="form-group">
+            <label for="area">Area / Neighborhood</label>
+            <input type="text" id="area" placeholder="e.g. Madina" required />
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="Power On">Power On</option>
+              <option value="Outage">Outage</option>
+              <option value="Low Voltage">Low Voltage / Fluctuating</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="estDuration">Estimated Duration</label>
+            <input type="text" id="estDuration" placeholder="e.g. About 3 hours" />
+          </div>
+          <div class="form-group">
+            <label for="notes">Notes</label>
+            <input type="text" id="notes" placeholder="e.g. Whole street is dark" />
+          </div>
+          <button type="submit" class="btn btn-primary">Post Report</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Live Reports</h2>
+          <span id="reportCount" class="badge">0 Reports</span>
+        </div>
+        <div class="filter-row">
+          <input type="text" id="filterArea" placeholder="Search area" />
+          <select id="filterStatus">
+            <option value="">All statuses</option>
+            <option value="Power On">Power On</option>
+            <option value="Outage">Outage</option>
+            <option value="Low Voltage">Low Voltage</option>
+          </select>
+          <select id="filterHours">
+            <option value="">Any time</option>
+            <option value="1">Last hour</option>
+            <option value="24">Last 24 hours</option>
+            <option value="168">Last 7 days</option>
+          </select>
+          <button type="button" id="filterBtn" class="btn btn-primary">Apply</button>
+        </div>
+        <div id="summaryBox" class="summary-box"></div>
+        <div id="reportList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Tips and Advisories -->
+    <section id="tipsView" class="main-grid hidden">
+      <div class="card">
+        <div class="card-header"><h2>Official Advisories</h2></div>
+        <div id="advisoryList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Safety and Energy-Saving Tips</h2>
+          <span id="tipCount" class="badge">0 Tips</span>
+        </div>
+        <div class="filter-row">
+          <input type="text" id="tipSearch" placeholder="Search tips" />
+          <select id="tipCategory">
+            <option value="">All categories</option>
+            <option value="Surge Protection">Surge Protection</option>
+            <option value="Battery Care">Battery Care</option>
+            <option value="Load Management">Load Management</option>
+          </select>
+          <button type="button" id="tipFilterBtn" class="btn btn-primary">Apply</button>
+        </div>
+        <div class="filter-row">
+          <button type="button" id="tipsAllBtn" class="btn btn-outline">All Tips</button>
+          <button type="button" id="tipsBookmarksBtn" class="btn btn-outline">My Bookmarks</button>
+        </div>
+        <div id="tipsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Profile -->
+    <section id="profileView" class="card narrow hidden">
+      <div class="card-header"><h2>My Profile</h2></div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="profileName">Full Name</label>
+          <input type="text" id="profileName" required />
+        </div>
+        <div class="form-group">
+          <label for="profileEmail">Email (cannot be changed)</label>
+          <input type="email" id="profileEmail" disabled />
+        </div>
+        <div class="form-group">
+          <label for="profileCity">City</label>
+          <input type="text" id="profileCity" placeholder="e.g. Accra" />
+        </div>
+        <div class="form-group">
+          <label for="profileNeighborhood">Neighborhood</label>
+          <input type="text" id="profileNeighborhood" placeholder="e.g. East Legon" />
+        </div>
+        <div class="form-group">
+          <label for="profileBackup">Backup Power Setup</label>
+          <select id="profileBackup">
+            <option value="none">None</option>
+            <option value="inverter">Inverter</option>
+            <option value="solar">Solar</option>
+            <option value="power bank">Power bank</option>
+            <option value="generator">Generator</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </form>
+    </section>
+
+    <!-- VIEW 5: Admin -->
+    <section id="adminView" class="main-grid hidden">
+      <div class="card">
+        <div class="card-header"><h2>Platform Metrics</h2></div>
+        <div class="stats-row">
+          <div class="stat-box"><strong id="statReports">0</strong><span>Total reports</span></div>
+          <div class="stat-box"><strong id="statAreas">0</strong><span>Active outage areas</span></div>
+          <div class="stat-box"><strong id="statUsers">0</strong><span>Registered users</span></div>
+        </div>
+        <p class="hint">To verify or remove a report, open the Feed. Admins see extra buttons on every report.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 id="advisoryFormTitle">Publish an Advisory</h2>
+          <span id="advisoryModeBadge" class="mode-tag">NEW</span>
+        </div>
+        <form id="advisoryForm">
+          <div class="form-group">
+            <label for="advisoryTitle">Title</label>
+            <input type="text" id="advisoryTitle" required />
+          </div>
+          <div class="form-group">
+            <label for="advisoryBody">Message</label>
+            <input type="text" id="advisoryBody" required />
+          </div>
+          <div class="button-row">
+            <button type="submit" id="advisorySubmitBtn" class="btn btn-primary">Publish</button>
+            <button type="button" id="advisoryCancelBtn" class="btn btn-secondary hidden">Cancel</button>
+          </div>
+        </form>
+        <div id="adminAdvisoryList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
