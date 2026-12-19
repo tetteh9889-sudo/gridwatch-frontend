@@ -1,10 +1,10 @@
-// Change this URL when you deploy your backend to Render
-const API_BASE_URL = "http://localhost:3003/api";
 
-// Short way to find an element by its id
+const API_BASE_URL = "https://gridwatch-api-6pm9.onrender.com/api";
+
+
 const $ = (id) => document.getElementById(id);
 
-// DOM Elements
+
 const statusMessage = $("statusMessage");
 const navBar = $("navBar");
 const navAdminBtn = $("navAdminBtn");
@@ -70,9 +70,7 @@ function updateNav() {
   navAdminBtn.classList.toggle("hidden", !(loggedIn && currentUser.role === "admin"));
 }
 
-// ---------- 1. LOGIN, REGISTER, LOGOUT ----------
 
-// POST /api/auth/login
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
